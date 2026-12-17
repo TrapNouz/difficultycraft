@@ -24,7 +24,7 @@ public final class ThreatConfig {
 
     public static final ModConfigSpec.BooleanValue SCALE_BOSSES = BUILDER
             .comment("Also scale bosses (Ender Dragon, Wither, and modded bosses tagged c:bosses).")
-            .define("scaleBosses", false);
+            .define("scaleBosses", true);
 
     public static final ModConfigSpec.BooleanValue ANNOUNCE_NEW_DAY = BUILDER
             .comment("Show a title on screen to every player when a new day begins.")
