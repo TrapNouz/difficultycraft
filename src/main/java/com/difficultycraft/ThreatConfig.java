@@ -1,10 +1,13 @@
 package com.difficultycraft;
 
+import java.util.List;
+
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server (per-world) settings that control how fast mobs get stronger.
- * The file lives in each world's serverconfig folder: difficultycraft-server.toml
+ * Server settings that control how fast mobs get stronger: config/difficultycraft-server.toml
+ * (on NeoForge 1.21.1 this one file is used by every world on that game or server).
  */
 public final class ThreatConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
@@ -23,8 +26,15 @@ public final class ThreatConfig {
             .defineInRange("daysToMax", 100, 1, 100_000);
 
     public static final ModConfigSpec.BooleanValue SCALE_BOSSES = BUILDER
-            .comment("Also scale bosses (Ender Dragon, Wither, and modded bosses tagged c:bosses).")
-            .define("scaleBosses", false);
+            .comment("Also scale bosses (Wither and modded bosses tagged c:bosses).",
+                     "Mobs in excludedMobs below are never scaled, even when this is true.")
+            .define("scaleBosses", true);
+
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> EXCLUDED_MOBS = BUILDER
+            .comment("Mobs that always stay vanilla, whatever the day. Use entity ids like \"minecraft:ender_dragon\".",
+                     "The Ender Dragon is here by default so the final fight stays beatable.")
+            .defineListAllowEmpty("excludedMobs", List.of("minecraft:ender_dragon"), () -> "",
+                    ThreatConfig::isEntityId);
 
     public static final ModConfigSpec.BooleanValue ANNOUNCE_NEW_DAY = BUILDER
             .comment("Show a title on screen to every player when a new day begins.")
@@ -68,6 +78,10 @@ public final class ThreatConfig {
     }
 
     public static final ModConfigSpec SPEC = BUILDER.build();
+
+    private static boolean isEntityId(Object value) {
+        return value instanceof String id && ResourceLocation.tryParse(id) != null;
+    }
 
     private ThreatConfig() {}
 }

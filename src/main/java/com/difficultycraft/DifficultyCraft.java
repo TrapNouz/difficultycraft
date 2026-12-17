@@ -96,7 +96,7 @@ public class DifficultyCraft {
         }
         if (newDay) {
             LOGGER.info("Day {} begins - threat {}% ({})", level.day(),
-                    Math.round(level.progress() * 100), level.tier());
+                    Math.round(level.progress() * 100), level.tier() + " " + ThreatLevel.Tier.rank(level.progress()));
         }
     }
 
@@ -118,12 +118,11 @@ public class DifficultyCraft {
 
     private static void announce(ServerPlayer player, ThreatLevel level) {
         ThreatLevel.Tier tier = level.tier();
-        Component title = Component.translatable("difficultycraft.title.day", level.day()).withStyle(tier.format);
+        Component title = Component.translatable("difficultycraft.title.day", level.day()).withColor(tier.rgb);
         Component subtitle = level.progress() <= 0f
                 ? Component.translatable("difficultycraft.title.calm")
                 : Component.translatable("difficultycraft.title.stronger",
-                        Component.translatable(tier.translationKey()).withStyle(tier.format),
-                        Math.round(level.progress() * 100));
+                        ThreatLevel.Tier.displayName(level.progress()).copy().withColor(tier.rgb));
 
         player.connection.send(new ClientboundSetTitlesAnimationPacket(10, 70, 20));
         player.connection.send(new ClientboundSetSubtitleTextPacket(subtitle));

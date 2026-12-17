@@ -1,6 +1,7 @@
 package com.difficultycraft;
 
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
@@ -25,6 +26,8 @@ public final class MobScaler {
     public static boolean shouldScale(Entity entity) {
         if (!(entity instanceof Mob) || !(entity instanceof Enemy)) return false;
         if (entity.getPersistentData().contains(DATA_KEY)) return false; // already scaled once
+        String id = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
+        if (ThreatConfig.EXCLUDED_MOBS.get().contains(id)) return false; // e.g. the Ender Dragon
         return ThreatConfig.SCALE_BOSSES.get() || !entity.getType().is(Tags.EntityTypes.BOSSES);
     }
 

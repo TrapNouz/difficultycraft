@@ -10,22 +10,29 @@ The longer your world survives, the more dangerous it gets: slowly at first, the
 - The ramp is **gradual and linear**: by default you reach the maximum after 100 days
   (day 51 = half the bonuses, day 101 = all of them).
 - **Damage scaling covers every attack**: melee, skeleton arrows, creeper explosions, ghast fireballs, tridents.
-- Mobs keep the stats of the day they spawned on. Passive mobs and (by default) bosses are left alone.
-- A **HUD panel** shows the current day, a coloured threat bar (green → yellow → red → purple),
-  the threat tier and the exact bonuses mobs spawn with right now.
-- At dawn of each new day, a **title announces the day** and the threat level.
+- Every hostile mob counts, including the Wither. The **Ender Dragon always stays vanilla** so it stays beatable. Passive and neutral mobs stay vanilla too.
+- Mob **spawning is untouched**: same amounts, places and times as vanilla. Only their strength changes.
+- Mobs keep the stats of the day they spawned on.
+- A blocky, Dungeons-inspired **HUD panel** shows the current day in a coloured block, the threat
+  name, a 10-segment threat bar and the exact bonuses mobs spawn with right now.
+- At dawn of each new day, a big **title announces the day** ("DAY 61 · THREAT RISES · RAVAGE II")
+  and the day block flashes.
 
 ### Threat tiers
 
-| Progress | Tier |
+The six middle tiers climb through ranks I, II and III, so the name changes every 5–6 days.
+Days below use the defaults (1 grace day, 100 days to max).
+
+| Days | Tier |
 |---|---|
-| 0% (grace period) | Calm |
-| 1 – 19% | Uneasy |
-| 20 – 39% | Dangerous |
-| 40 – 59% | Brutal |
-| 60 – 79% | Nightmare |
-| 80 – 99% | Apocalyptic |
-| 100% | Doom |
+| 1 (grace period) | Dawn |
+| 2 – 17 | Wanderer I – III |
+| 18 – 34 | Venture I – III |
+| 35 – 50 | Peril I – III |
+| 51 – 67 | Ravage I – III |
+| 68 – 84 | Calamity I – III |
+| 85 – 100 | Cataclysm I – III |
+| 101+ | Apocalypse |
 
 ### Default bonuses at maximum difficulty
 
@@ -43,8 +50,10 @@ The longer your world survives, the more dangerous it gets: slowly at first, the
 
 Everything can be changed in-game: **Mods → DifficultyCraft → Config**.
 
-- **Difficulty** (per world, `saves/<world>/serverconfig/difficultycraft-server.toml`):
-  `graceDays`, `daysToMax`, `scaleBosses`, `announceNewDay`, and every max bonus above.
+- **Difficulty** (`config/difficultycraft-server.toml`, used by every world on that game or server):
+  `graceDays`, `daysToMax`, `scaleBosses`, `excludedMobs`, `announceNewDay`, and every max bonus above.
+  `excludedMobs` lists mobs that always stay vanilla. It holds the Ender Dragon by default, so the
+  final fight stays beatable however many days have passed.
 - **HUD** (`config/difficultycraft-client.toml`): show/hide, corner, offsets, show stat details.
 
 The day counter follows the world clock, so sleeping through the night counts as a day passing.
