@@ -10,7 +10,7 @@ The longer your world survives, the more dangerous it gets: slowly at first, the
 - The ramp is **gradual and linear**: by default you reach the maximum after 100 days
   (day 51 = half the bonuses, day 101 = all of them).
 - **Damage scaling covers every attack**: melee, skeleton arrows, creeper explosions, ghast fireballs, tridents.
-- Every hostile mob counts, bosses included (Wither, Ender Dragon). Passive and neutral mobs stay vanilla.
+- Every hostile mob counts, including the Wither. The **Ender Dragon always stays vanilla** so it stays beatable. Passive and neutral mobs stay vanilla too.
 - Mob **spawning is untouched**: same amounts, places and times as vanilla. Only their strength changes.
 - Mobs keep the stats of the day they spawned on.
 - A blocky, Dungeons-inspired **HUD panel** shows the current day in a coloured block, the threat
@@ -50,8 +50,10 @@ Days below use the defaults (1 grace day, 100 days to max).
 
 Everything can be changed in-game: **Mods → DifficultyCraft → Config**.
 
-- **Difficulty** (per world, `saves/<world>/serverconfig/difficultycraft-server.toml`):
-  `graceDays`, `daysToMax`, `scaleBosses`, `announceNewDay`, and every max bonus above.
+- **Difficulty** (`config/difficultycraft-server.toml`, used by every world on that game or server):
+  `graceDays`, `daysToMax`, `scaleBosses`, `excludedMobs`, `announceNewDay`, and every max bonus above.
+  `excludedMobs` lists mobs that always stay vanilla. It holds the Ender Dragon by default, so the
+  final fight stays beatable however many days have passed.
 - **HUD** (`config/difficultycraft-client.toml`): show/hide, corner, offsets, show stat details.
 
 The day counter follows the world clock, so sleeping through the night counts as a day passing.

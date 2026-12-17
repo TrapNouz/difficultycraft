@@ -26,6 +26,7 @@
   "difficultycraft.configuration.graceDays": "Grace Days",
   "difficultycraft.configuration.daysToMax": "Days to Max Difficulty",
   "difficultycraft.configuration.scaleBosses": "Scale Bosses",
+  "difficultycraft.configuration.excludedMobs": "Excluded Mobs (always vanilla)",
   "difficultycraft.configuration.announceNewDay": "Announce New Day",
   "difficultycraft.configuration.maxBonuses": "Max Bonuses",
   "difficultycraft.configuration.health": "Health",
