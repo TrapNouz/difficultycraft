@@ -40,25 +40,29 @@ public record ThreatLevel(int day, float progress) {
      * three ranks (I, II, III), so the name ticks up every few days.
      */
     public enum Tier {
-        DAWN(ChatFormatting.GREEN, 0x7EE07E),
-        WANDERER(ChatFormatting.GREEN, 0x55D46A),
-        VENTURE(ChatFormatting.YELLOW, 0xF2D64B),
-        PERIL(ChatFormatting.GOLD, 0xF29B38),
-        RAVAGE(ChatFormatting.RED, 0xE8553D),
-        CALAMITY(ChatFormatting.DARK_RED, 0xC22E3A),
-        CATACLYSM(ChatFormatting.DARK_PURPLE, 0xA640C9),
-        APOCALYPSE(ChatFormatting.LIGHT_PURPLE, 0xE04BD8);
+        DAWN(ChatFormatting.GREEN, 0x7EE07E, 0x2F5A2F),
+        WANDERER(ChatFormatting.GREEN, 0x55D46A, 0x1F5428),
+        VENTURE(ChatFormatting.YELLOW, 0xF2D64B, 0x5E5216),
+        PERIL(ChatFormatting.GOLD, 0xF29B38, 0x5E3910),
+        RAVAGE(ChatFormatting.RED, 0xE8553D, 0x5A1A10),
+        CALAMITY(ChatFormatting.RED, 0xD6384A, 0x4E0F18),
+        CATACLYSM(ChatFormatting.DARK_PURPLE, 0xB04CD6, 0x3E1450),
+        APOCALYPSE(ChatFormatting.LIGHT_PURPLE, 0xF05BE6, 0x5A1655);
 
         /** Tiers between DAWN and APOCALYPSE that share the 0-100% range. */
         private static final Tier[] BANDS = { WANDERER, VENTURE, PERIL, RAVAGE, CALAMITY, CATACLYSM };
         private static final String[] ROMAN = { "I", "II", "III" };
 
         public final ChatFormatting format;
+        /** Main colour (bar, name, day block). */
         public final int rgb;
+        /** Dark shade of the same colour, for text and shadows on top of {@link #rgb}. */
+        public final int dark;
 
-        Tier(ChatFormatting format, int rgb) {
+        Tier(ChatFormatting format, int rgb, int dark) {
             this.format = format;
             this.rgb = rgb;
+            this.dark = dark;
         }
 
         public String translationKey() {
